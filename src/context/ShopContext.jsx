@@ -215,7 +215,10 @@ export function ShopProvider({ children }) {
   }, [cartMap, products]);
 
   const cartTotals = useMemo(() => {
-    const subtotal = cartItems.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+    const subtotal = cartItems.reduce(
+      (sum, item) => sum + item.product.price * item.qty,
+      0
+    );
     const discountRate = PROMOS[promoCode] || 0;
     const discount = Math.round(subtotal * discountRate);
     const afterDiscount = subtotal - discount;
